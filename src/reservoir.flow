@@ -1,0 +1,43 @@
+function solve() -> i32 {
+    let mut dp: array<i32, 9> = [0, 0, 0, 0, 0, 0, 0, 0, 0]
+    let mut next: array<i32, 9> = [0, 0, 0, 0, 0, 0, 0, 0, 0]
+    let mut t: i32 = 1
+    while t >= 0 {
+        for r in 0 to 9 {
+            let mut best: i32 = 1000000
+            for rate in 0 to 3 {
+                let bits: i32 = 4 + rate * 4
+                if bits <= r + 8 {
+                    let mut remaining: i32 = r + 8 - bits
+                    if remaining > 8 {
+                        remaining = 8
+                    }
+                    let mut distortion: i32 = 2 - rate
+                    if t == 1 {
+                        distortion = distortion * 10
+                    }
+                    let cost: i32 = distortion + dp[remaining]
+                    if cost < best {
+                        best = cost
+                    }
+                }
+            }
+            next[r] = best
+        }
+        for r in 0 to 9 {
+            dp[r] = next[r]
+        }
+        t = t - 1
+    }
+    return dp[0]
+}
+
+function main() -> i32 {
+    let cost: i32 = solve()
+    if cost != 2 {
+        println("reservoir test failed")
+        return 1
+    }
+    println("reservoir test passed")
+    return 0
+}
