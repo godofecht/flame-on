@@ -1,0 +1,25 @@
+function pairCost(x: i32, y: i32, base: i32, linbits: i32) -> i32 {
+    if x < 0 { return -1 }
+    if y < 0 { return -1 }
+    if x > 8206 { return -1 }
+    if y > 8206 { return -1 }
+    if base < 0 { return -1 }
+    if linbits < 0 { return -1 }
+    if linbits > 13 { return -1 }
+    let mut limit: i32 = 1
+    for i in 0 to linbits { limit = limit * 2 }
+    if x > 15 + limit - 1 { return -1 }
+    if y > 15 + limit - 1 { return -1 }
+    let mut bits: i32 = base
+    if x != 0 { bits = bits + 1 }
+    if y != 0 { bits = bits + 1 }
+    if x >= 15 { bits = bits + linbits }
+    if y >= 15 { bits = bits + linbits }
+    return bits
+}
+
+function main() -> i32 {
+    if pairCost(15, 16, 5, 2) != 11 { return 1 }
+    if pairCost(19, 0, 5, 2) != -1 { return 1 }
+    return 0
+}
