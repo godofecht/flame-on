@@ -9,4 +9,4 @@ baseline:
 test: baseline
 	python3 tests/conformance.py $(FLAME)/lame/frontend/lame
 flow-test:
-	flow run src/reservoir.flow
+	for source in src/*.flow; do flow run $source || exit 1; done
